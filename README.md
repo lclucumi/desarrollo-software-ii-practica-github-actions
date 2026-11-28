@@ -1,17 +1,25 @@
-# Ejemplo de entregas: pruebas correctas y fallidas
+# Práctica: entregas, pruebas e integración continua
 
-La regla real es 2000 por kilometro. Las entregas prioritarias agregan el 25 %.
-Por tanto, para cinco kilometros se esperan 12500 con prioridad y 10000 sin ella.
+Este proyecto calcula el costo de una entrega y permite practicar pruebas, GitHub Actions y el challenge de integración.
 
-Las pruebas originales y la prueba adicional comprueban los valores correctos.
-DemostracionPruebasFallidasTest contiene dos expectativas incorrectas a proposito.
-Al ejecutar todas las pruebas, esas dos deben fallar y la tarea de Gradle terminar
-con error; es el comportamiento esperado para esta demostracion.
+La regla del ejemplo es **2000 por kilómetro**, con un recargo del **25 %** para entregas prioritarias. Por tanto, 5 km cuestan 10000 sin prioridad y 12500 con prioridad.
 
-Para dejar todas las pruebas en verde, modifiquen los valores esperados de esa clase
-a 12500 y 10000 respectivamente, o retiren la clase de demostracion. No cambien
-la formula correcta solo para que una expectativa incorrecta pase.
+## Comenzar
 
-Con Java 21: en macOS/Linux ejecuten ./gradlew test; en Windows gradlew.bat test.
-El Wrapper puede necesitar acceso a internet para descargar Gradle y dependencias.
-El workflow no esta incluido: se crea en clase.
+Necesitan Java 21, Git e internet para la primera descarga del Gradle Wrapper y las dependencias. En macOS/Linux, desde la raíz del proyecto:
+
+```bash
+java -version
+chmod +x gradlew
+./gradlew clean test
+```
+
+En Windows, desde la raíz, ejecuten `gradlew.bat clean test` en lugar de los dos últimos comandos anteriores. El reporte local queda en `build/reports/tests/test/index.html`.
+
+En la versión inicial las pruebas incluidas deben pasar. La clase `DemostracionPruebasFallidasTest` conserva su nombre histórico, pero sus expectativas ya fueron corregidas. El workflow de GitHub Actions **sí está incluido** en [`.github/workflows/ci.yml`](.github/workflows/ci.yml): construye y ejecuta las pruebas y trata de publicar su reporte. Para revisar una ejecución, abran **Actions**, seleccionen el workflow y comprueben el commit, los pasos, el resultado y el artefacto disponible.
+
+## Challenge de clase
+
+Sigan [el challenge: del cambio a la evidencia](CHALLENGE.md). Trabajarán en su propia copia, ejecutarán pruebas, revisarán CI y construirán un componente ejecutable con Docker y señales básicas para investigar fallos. El proyecto inicial **aún no incluye un punto de entrada de aplicación, Dockerfile ni endpoint de salud**: son parte del reto.
+
+El servidor HTTP existente se enlaza a `127.0.0.1` y sus pruebas lo inician de forma local. Para acceder a un servidor desde fuera de un contenedor hay que diseñar la dirección de escucha y el mapeo de puertos; abrir un puerto de Docker por sí solo no modifica la dirección a la que se enlaza el proceso. Mantengan las pruebas existentes y documenten su decisión.
